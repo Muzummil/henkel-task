@@ -1,6 +1,6 @@
 // External Depencies
 import { from, of } from 'rxjs';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
@@ -13,11 +13,14 @@ import { loadCharactesList, loadCharactesListFailure, loadCharactesListSuccess }
 
 @Injectable()
 export class CharactesListEffects {
-  constructor(
-    private readonly _actions$: Actions,
-    private readonly _characterService: CharacterListService,
-    private readonly _errorService: ErrorService
-  ) {}
+  private readonly _actions$ = inject(Actions);
+  private readonly _characterService = inject(CharacterListService);
+  private readonly _errorService = inject(ErrorService);
+
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
 
   /* Effect to load character details */
   loadCharactersList$ = createEffect(() =>

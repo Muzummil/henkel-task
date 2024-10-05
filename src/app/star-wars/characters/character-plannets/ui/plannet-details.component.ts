@@ -3,7 +3,7 @@ import { Observable } from "rxjs";
 import { Store } from "@ngrx/store";
 import { Router } from "@angular/router";
 import { Location, CommonModule } from "@angular/common";
-import { ChangeDetectionStrategy, Component, Input, OnInit } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from "@angular/core";
 // Internal Dependencies
 import { CustomError } from "@src/app/shared/models/CustomError";
 import { PlannetDetailsState } from "../models/PlannetDetailsState";
@@ -24,6 +24,10 @@ import { selectPlannetDetails, selectPlannetDetailsError, selectPlannetDetailsLo
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlannetDetailsComponent implements OnInit {
+  private readonly _router = inject(Router);
+  private readonly _location = inject(Location);
+  private readonly _store = inject<Store<PlannetDetailsState>>(Store);
+
 
   /** Character id recieved as URL param */
   @Input({ required: true }) id?: string;
@@ -36,12 +40,11 @@ export class PlannetDetailsComponent implements OnInit {
 
   /** Observable representing the error state */
   error$: Observable<CustomError | null> | null = this._store.select(selectPlannetDetailsError);
+
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
   
-  constructor(
-    private readonly _router: Router,
-    private readonly _location: Location,
-    private readonly _store: Store<PlannetDetailsState>,
-  ) {}
+  constructor() {}
 
   ngOnInit() {
     if (this.id) {

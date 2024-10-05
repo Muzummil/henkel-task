@@ -1,7 +1,7 @@
 // External Dependencies
 import { tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 // Internal Dependencies
 import { environment } from '@src/environments/environment';
@@ -11,15 +11,18 @@ import { StorageService } from '../storage-service/storage.service';
   providedIn: 'root',
 })
 export class ApiService {
+  private readonly _httpClient = inject(HttpClient);
+  private readonly _storageService = inject(StorageService);
+
   /**
    * API base URL from environment file
    */
   public API_BASE_URL: string = environment.API_BASE_URL;
 
-  constructor(
-    private readonly _httpClient: HttpClient,
-    private readonly _storageService: StorageService
-  ) {}
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
   /**
    * Call API and retrieve data from the server
    */

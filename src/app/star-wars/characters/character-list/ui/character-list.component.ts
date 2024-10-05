@@ -3,7 +3,7 @@ import { Store } from "@ngrx/store";
 import { CommonModule } from "@angular/common";
 import { BehaviorSubject, Observable, Subscription } from "rxjs";
 import { ActivatedRoute, Params, Router } from "@angular/router";
-import { ChangeDetectionStrategy, Component, OnInit } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit, inject } from "@angular/core";
 // Internal Dependencies
 import { CustomError } from "@src/app/shared/models/CustomError";
 import { CharactersListState } from "../models/CharactersListState";
@@ -28,6 +28,11 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CharacterListComponent implements OnInit {
+  private readonly _router = inject(Router);
+  private readonly _activatedRoute = inject(ActivatedRoute);
+  private readonly _storageService = inject(StorageService);
+  private readonly _store = inject<Store<CharactersListState>>(Store);
+
   /** Observable representing the character details */
   charactersList$: Observable<CharactersList | null> | null =
     this._store.select(selectCharactersList);
@@ -54,12 +59,10 @@ export class CharacterListComponent implements OnInit {
   /** Subscriptions  */
   private queryParamsSubscription: Subscription | undefined;
 
-  constructor(
-    private readonly _router: Router,
-    private readonly _activatedRoute: ActivatedRoute,
-    private readonly _storageService: StorageService,
-    private readonly _store: Store<CharactersListState>
-  ) {}
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
 
   ngOnInit() {
     // Subscribe to query parameter changes

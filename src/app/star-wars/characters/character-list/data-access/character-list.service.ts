@@ -1,6 +1,6 @@
 // External Dependencies
 import { Observable } from "rxjs";
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { HttpParams } from "@angular/common/http";
 // Internal Dependencies
 import { CharactersList } from "../models/CharactersList";
@@ -11,10 +11,15 @@ import { ApiService } from "@src/app/shared/data-access/api-service/api.service"
   providedIn: "platform",
 })
 export class CharacterListService {
+  private readonly _apiService = inject(ApiService);
+
 
   private charactersListApiUrl: string = "people";
+
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
   
-  constructor(private readonly _apiService: ApiService) {}
+  constructor() {}
 
   /**
    * Retrieves the list of a characters.

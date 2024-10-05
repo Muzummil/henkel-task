@@ -1,6 +1,6 @@
 // External Dependencies
 import { Observable } from 'rxjs';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 // Internal Dependencies
 import { CharacterDetails } from '../models/CharacterDetails';
 import { ApiService } from "@src/app/shared/data-access/api-service/api.service";
@@ -9,10 +9,15 @@ import { ApiService } from "@src/app/shared/data-access/api-service/api.service"
   providedIn: 'platform'
 })
 export class CharacterDetailsService {
+  private readonly _apiService = inject(ApiService);
+
 
   private characterDetailsApiUrl: string = 'people/';
 
-  constructor(private readonly _apiService: ApiService) {}
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
+
+  constructor() {}
 
   /**
    * Retrieves the details of a character, including the details of their character.

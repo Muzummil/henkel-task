@@ -3,7 +3,7 @@ import { Observable } from "rxjs";
 import { Store } from "@ngrx/store";
 import { Router } from "@angular/router";
 import { CommonModule } from "@angular/common";
-import { ChangeDetectionStrategy, Component, Input, OnInit } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from "@angular/core";
 // Internal Dependencies
 import { CharacterDetails } from "../models/CharacterDetails";
 import { CustomError } from "@src/app/shared/models/CustomError";
@@ -26,6 +26,11 @@ import { selectCharacterDetails, selectCharacterDetailsError, selectCharacterDet
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CharacterDetailsComponent implements OnInit {
+  private readonly _router = inject(Router);
+  private readonly _storageService = inject(StorageService);
+  private readonly _store = inject<Store<CharacterDetailsState>>(Store);
+  private readonly _utilityService = inject(UtilityService);
+
 
   /** Character id recieved as URL param */
   @Input({ required: true }) id?: string;
@@ -38,13 +43,11 @@ export class CharacterDetailsComponent implements OnInit {
 
   /** Observable representing the error state */
   error$: Observable<CustomError | null> | null = this._store.select(selectCharacterDetailsError);
+
+  /** Inserted by Angular inject() migration for backwards compatibility */
+  constructor(...args: unknown[]);
   
-  constructor(
-    private readonly _router: Router,
-    private readonly _storageService: StorageService,
-    private readonly _store: Store<CharacterDetailsState>,
-    private readonly _utilityService: UtilityService
-  ) {}
+  constructor() {}
 
   ngOnInit() {
     if (this.id) {

@@ -1,10 +1,7 @@
 // External Dependencies
-import {
-  HttpTestingController,
-  HttpClientTestingModule,
-} from "@angular/common/http/testing";
+import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
-import { HttpParams } from "@angular/common/http";
+import { HttpParams, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 // Internal Dependencies
 import { ApiService } from "./api.service";
 import { StorageService } from "../storage-service/storage.service";
@@ -16,9 +13,9 @@ describe("ApiService", () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [ApiService, StorageService],
-    });
+    imports: [],
+    providers: [ApiService, StorageService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+});
 
     service = TestBed.inject(ApiService);
     storageService = TestBed.inject(StorageService);

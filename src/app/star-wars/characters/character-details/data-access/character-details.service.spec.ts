@@ -1,11 +1,12 @@
 // External Dependencies
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 // Internal Dependencies
 import { of } from 'rxjs';
 import { CharacterDetails } from '../models/CharacterDetails';
 import { CharacterDetailsService } from './character-details.service';
 import { ApiService } from '@src/app/shared/data-access/api-service/api.service';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('CharacterDetailsService', () => {
   let service: CharacterDetailsService;
@@ -13,9 +14,9 @@ describe('CharacterDetailsService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [CharacterDetailsService, ApiService],
-    });
+    imports: [],
+    providers: [CharacterDetailsService, ApiService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+});
     service = TestBed.inject(CharacterDetailsService);
     apiService = TestBed.inject(ApiService);
   });

@@ -1,8 +1,8 @@
 // External Dependencies
 import { Observable, of } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
-import { HttpParams } from '@angular/common/http';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { HttpParams, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 // Internal Dependencies
 import { CharactersList } from '../models/CharactersList';
 import { CharacterListService } from './character-list.service';
@@ -15,9 +15,9 @@ describe('CharacterListService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [CharacterListService, ApiService],
-    });
+    imports: [],
+    providers: [CharacterListService, ApiService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+});
     service = TestBed.inject(CharacterListService);
     apiService = TestBed.inject(ApiService);
   });

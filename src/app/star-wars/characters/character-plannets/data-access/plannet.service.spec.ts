@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PlannetService } from './plannet.service';
 import { ApiService } from '@src/app/shared/data-access/api-service/api.service';
 import { of } from 'rxjs';
 import { CharacterPlannets } from '../models/CharacterPlannets';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('PlannetService', () => {
   let service: PlannetService;
@@ -11,9 +12,9 @@ describe('PlannetService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [PlannetService, ApiService],
-    });
+    imports: [],
+    providers: [PlannetService, ApiService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+});
     service = TestBed.inject(PlannetService);
     apiService = TestBed.inject(ApiService);
   });
